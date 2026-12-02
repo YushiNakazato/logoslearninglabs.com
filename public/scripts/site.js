@@ -7,9 +7,9 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('click', event => { if (menu?.open && !menu.contains(event.target)) menu.open = false; });
 const screens = {
-  quiz: { src: '/assets/apps/flag-quiz.png', alt: 'Flag Quiz in English with Sweden selected as the correct answer', caption: 'A question, an answer, a little more understanding.' },
-  study: { src: '/assets/apps/flag-study.png', alt: 'Flag Quiz Study screen comparing Nordic cross flags', caption: 'Browse, compare, and find the details that make each flag unique.' },
-  country: { src: '/assets/apps/flag-country.png', alt: 'Sweden’s country information in Flag Quiz, with flag history and economic statistics', caption: 'Follow a flag into the history and context of a country.' },
+  home: { src: '/assets/apps/country-quiz-home.png', alt: 'Country Quiz home screen in English, listing the flag, map, capital, shape and economy quizzes', caption: 'Five quizzes. Pick a way into the world.' },
+  shapes: { src: '/assets/apps/country-quiz-shapes.png', alt: 'Country Quiz in English: a shapes question with Hungary’s outline and Hungary selected as the correct answer', caption: 'Recognise a country by its shape alone.' },
+  study: { src: '/assets/apps/country-quiz-study.png', alt: 'Country Quiz Study screen in English, showing Sweden’s flag explanation and GDP statistics', caption: 'Browse countries, read about their flags, and explore the numbers behind them.' },
 };
 const screen = document.querySelector('#product-screen');
 const caption = document.querySelector('#preview-caption');

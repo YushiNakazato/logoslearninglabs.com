@@ -2,6 +2,23 @@
 
 確認日：2026-09-28（日本時間）。本資料は Logos Learning Labs の英語サイトのローカル改稿案に使用した素材と情報の出典を記録する。サイト公開・デプロイ・ストア変更はこの作業に含めない。
 
+## 2026-12-02 更新：Country Quiz | LOGOS
+
+アプリは 1.1.0（2026年10月）で Flag Quiz | LOGOS から Country Quiz | LOGOS に改名し、国旗・位置・首都・形・経済の5つのクイズを持つアプリになった。2026-12-02 時点で iOS と Android の両方で 1.1.1 が公開されていることを、米国 App Store と Google Play の公開ページで確認した。この更新でサイトの名称・説明・画像を差し替え、旧画像（flag-quiz.png、flag-study.png、flag-country.png、flag-icon.png）は参照がなくなったため削除した。下の「アプリ画像」「掲載内容の根拠」の節は 2026-09-28 時点の記録として残す。
+
+画面は App Store 1.1.0 のスクリーンショットに使った英語版の実機撮影（2026-10-15 の構成記録 `composition-cdbc90b9….json` の en- 系列）の元画像で、ステータスバーの正規化前のものをそのまま使った。元ディレクトリは `C:/Users/yushi/Desktop/app-pipeline-praxis/app-delivery/artifacts/flag-quiz/ios-release-1.1.0/assets/`、アイコンは `app-delivery/artifacts/icons/approved-country-quiz-20261011/country-quiz.png` である。ファイル名の先頭に元画像の SHA-256 が入っており、コピー後のハッシュも一致した。画素は変更していない。
+
+| サイト内のコピー | 元画像の SHA-256 | 寸法 | 場面と使用箇所 |
+| --- | --- | --- | --- |
+| `public/assets/apps/country-quiz-flags.png` | `0d097b312fe5256da77b28bc3de00a62d57fb990838d5a33c3724c9661663ebc` | 1170 × 2532 | en-02-flags。国旗クイズでスウェーデンが正解。ヒーローの手前。 |
+| `public/assets/apps/country-quiz-map.png` | `3b1c70a0a343029192b6514090249052107ff2525b230d9ff7c7fb2b1a73d9e9` | 1170 × 2532 | en-03-locations。地図でタジキスタンが正解。ヒーローの奥。 |
+| `public/assets/apps/country-quiz-home.png` | `6f9cfc7131a4bd968739f563fb7b9cf8e2045e63c31b6e7298a79e1c74515d34` | 1170 × 2532 | en-01-hub。5つのクイズの一覧。プレビュー 01 Quizzes。 |
+| `public/assets/apps/country-quiz-shapes.png` | `ceba472b293ec26bc5052395101a9ba27db16fcf6ddf42147c18a5d3142792cd` | 1170 × 2532 | en-05-shapes。ハンガリーの形が正解。プレビュー 02 Shapes。 |
+| `public/assets/apps/country-quiz-study.png` | `411d36835ad6c7ca93419783caa2784bc13c4653036860b6848d8f6eab3d8363` | 1170 × 2532 | en-08-study。スウェーデンの国旗解説と GDP 統計。プレビュー 03 Study。 |
+| `public/assets/apps/country-quiz-icon.png` | `9eb19832cf96dd5827596976df3a3587e0b62e134ba23ba9dea28f8f6d21a462` | 1024 × 1024 | 採用済みの現行アイコン（approved-country-quiz-20261011）。 |
+
+掲載内容は App Store の英語説明（5つのクイズ、出題元の Random・Neighbours・Similar・自分のリスト、Study、英語と日本語、アカウント・広告・アプリ内課金なし）と照合した。「最大 196 カ国」は、1.1.1 のソース（casual-learning-apps の e4d43fc3）で5つのクイズすべての出題範囲が国連加盟国 193、オブザーバー 2（バチカン、パレスチナ）、コソボ 1 の計 196 であることを確認したうえで残した。Google Play のリンクは `https://play.google.com/store/apps/details?id=com.logoslearninglabs.flagquiz` で、公開ページの掲載名が Country Quiz | LOGOS であることを確認した。サポートとプライバシーポリシーの URL は変わっていない。
+
 ## アプリ画像
 
 ユーザーが使用を許可した `C:/Users/yushi/Desktop/app-pipeline-praxis/` の既存素材を使用した。同リポジトリの確認時 HEAD は `33d5372347a10923ca3f23c60718639245503b06`。素材選択と英語掲載原稿の正本は `app-delivery/config/pipeline.json` の `products["flag-quiz"]`。画像は Git 管理外の成果物を含むため、HEAD だけで画像の同一性を保証せず、下記の実ファイル SHA-256 を記録する。

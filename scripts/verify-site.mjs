@@ -47,5 +47,15 @@ if (production) {
   assert.match(robots, /Disallow:\s*\//);
   assert(!(await readdir(dist)).includes('CNAME'), 'Local builds must exclude the publishing domain configuration');
 }
-for (const screen of ['quiz', 'study', 'country']) assert((await stat(resolve(dist, `assets/apps/flag-${screen}.png`))).isFile());
+for (const screen of ['flags', 'map', 'home', 'shapes', 'study', 'icon']) assert((await stat(resolve(dist, `assets/apps/country-quiz-${screen}.png`))).isFile());
+const script = await readFile(resolve(dist, 'scripts/site.js'), 'utf8');
+for (const [, src] of script.matchAll(/src: '([^']+)'/g)) assert((await stat(resolve(dist, src.replace(/^\//, '')))).isFile(), `Missing preview image ${src}`);
+const buttonScreens = [...html.matchAll(/data-screen="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(buttonScreens, [...script.matchAll(/^\s+(\w+): \{ src:/gm)].map(match => match[1]), 'Preview buttons and screens must match');
+// The app was renamed from Flag Quiz to Country Quiz in version 1.1.0 (October 2026).
+assert.match(html, /COUNTRY QUIZ/);
+assert.match(html, /starting with Country Quiz\./);
+assert.match(html, /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.logoslearninglabs\.flagquiz"/);
+assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6773493254"/);
+for (const text of [html, script]) assert.doesNotMatch(text, /flag quiz|one flag at a time|assets\/apps\/flag-/i, 'Old Flag Quiz name or assets must not return');
 console.log(`Verified ${production ? 'production' : 'local noindex'} English Astro output, ${checked} local resources, anchors, company details and Mint runtime-only distribution.`);
