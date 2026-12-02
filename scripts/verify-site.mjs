@@ -49,6 +49,8 @@ if (production) {
 }
 for (const screen of ['flags', 'map', 'home', 'shapes', 'study', 'icon']) assert((await stat(resolve(dist, `assets/apps/country-quiz-${screen}.png`))).isFile());
 const script = await readFile(resolve(dist, 'scripts/site.js'), 'utf8');
+// Mint UI sets transform:none on buttons under reduced motion, which left the skip link visible over the header.
+assert.match(await readFile(resolve(dist, 'styles/site.css'), 'utf8'), /@media\(prefers-reduced-motion:reduce\)\{[^\n]*\.mint-app \.skip-link\.mint-button:not\(:focus\)\{transform:translateY\(-160%\)!important\}/, 'Skip link must stay hidden under reduced motion');
 for (const [, src] of script.matchAll(/src: '([^']+)'/g)) assert((await stat(resolve(dist, src.replace(/^\//, '')))).isFile(), `Missing preview image ${src}`);
 const buttonScreens = [...html.matchAll(/data-screen="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(buttonScreens, [...script.matchAll(/^\s+(\w+): \{ src:/gm)].map(match => match[1]), 'Preview buttons and screens must match');

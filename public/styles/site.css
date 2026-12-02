@@ -27,4 +27,5 @@
 .hero-bottom{align-items:center}
 .hero-bottom .scroll-cue{min-height:44px;padding-block:8px;font-size:9px;white-space:nowrap;transition:color .2s}
 .hero-bottom .scroll-cue:hover,.hero-bottom .scroll-cue:focus-visible{color:var(--mint-accent)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Mint UI removes button transforms for reduced motion; keep the skip link off-screen until focused. */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.mint-app .skip-link.mint-button:not(:focus){transform:translateY(-160%)!important}}
