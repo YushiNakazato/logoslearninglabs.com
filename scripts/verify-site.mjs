@@ -54,9 +54,10 @@ assert.match(await readFile(resolve(dist, 'styles/site.css'), 'utf8'), /@media\(
 for (const [, src] of script.matchAll(/src: '([^']+)'/g)) assert((await stat(resolve(dist, src.replace(/^\//, '')))).isFile(), `Missing preview image ${src}`);
 const buttonScreens = [...html.matchAll(/data-screen="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(buttonScreens, [...script.matchAll(/^\s+(\w+): \{ src:/gm)].map(match => match[1]), 'Preview buttons and screens must match');
-// The app was renamed from Flag Quiz to Country Quiz in version 1.1.0 (October 2026).
-assert.match(html, /COUNTRY QUIZ/);
-assert.match(html, /starting with Country Quiz\./);
+// The app was renamed from Flag Quiz to Country Quiz in version 1.1.0 (October 2026), and to Country Quiz HQ on the App Store on 2026-12-03.
+assert.match(html, /COUNTRY QUIZ HQ <span class="brand-bar">\/<\/span> LOGOS/);
+assert.match(html, /starting with Country Quiz HQ\./);
+assert.doesNotMatch(html, /Country Quiz \| LOGOS|COUNTRY QUIZ <span/, 'The pre-December name must not return');
 assert.match(html, /href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.logoslearninglabs\.flagquiz"/);
 assert.match(html, /href="https:\/\/apps\.apple\.com\/app\/apple-store\/id6773493254"/);
 for (const text of [html, script]) assert.doesNotMatch(text, /flag quiz|one flag at a time|assets\/apps\/flag-/i, 'Old Flag Quiz name or assets must not return');
